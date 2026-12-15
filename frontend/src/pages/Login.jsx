@@ -15,7 +15,8 @@ export default function Login() {
     setError(''); setCargando(true)
     try {
       const fn = modo === 'login' ? login : register
-      const { data } = await fn(username, password)
+      // .trim() evita que un espacio del autocompletado rompa el login
+      const { data } = await fn(username.trim(), password.trim())
       localStorage.setItem('token', data.token)
       localStorage.setItem('username', data.username)
       navigate('/estudiantes')
@@ -52,7 +53,7 @@ export default function Login() {
             {modo === 'login' ? 'Registrate' : 'Inicia sesion'}
           </span>
         </p>
-        <p className="auth-hint">Prueba: admin / admin123</p>
+        {modo === 'login' && <p className="auth-hint">Prueba: admin / admin123</p>}
       </form>
     </div>
   )

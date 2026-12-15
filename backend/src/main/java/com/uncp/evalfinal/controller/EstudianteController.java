@@ -20,6 +20,12 @@ public class EstudianteController {
     @GetMapping
     public List<Estudiante> listar() { return service.listar(); }
 
+    // GET /api/students/total - total de estudiantes registrados
+    @GetMapping("/total")
+    public java.util.Map<String, Long> total() {
+        return java.util.Map.of("total", (long) service.listar().size());
+    }
+
     // GET /api/students/{id}
     @GetMapping("/{id}")
     public Estudiante obtener(@PathVariable Long id) { return service.obtener(id); }

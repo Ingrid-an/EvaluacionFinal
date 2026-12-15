@@ -62,3 +62,18 @@ Authorization: Bearer {{token}}
 
 ### 7. Prueba SIN token (debe dar 401 o 403)
 GET {{host}}/api/students
+
+
+### 8. CREAR otro estudiante (prueba adicional)
+POST {{host}}/api/students
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "codigo": "2021100125",
+  "dni": "71234567",
+  "nombres": "Maria Fernanda",
+  "apellidos": "Quispe Rojas",
+  "correo": "maria.quispe@uncp.edu.pe",
+  "carrera": "Ingenieria de Sistemas"
+}

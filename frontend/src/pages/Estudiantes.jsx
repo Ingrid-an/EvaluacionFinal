@@ -9,6 +9,7 @@ export default function Estudiantes() {
   const [form, setForm] = useState(VACIO)
   const [editId, setEditId] = useState(null)
   const [error, setError] = useState('')
+  const [exito, setExito] = useState('')
   const navigate = useNavigate()
   const username = localStorage.getItem('username')
 
@@ -23,9 +24,11 @@ export default function Estudiantes() {
   const enviar = async (e) => {
     e.preventDefault(); setError('')
     try {
-      if (editId) await updateStudent(editId, form)
+            if (editId) await updateStudent(editId, form)
       else await createStudent(form)
       setForm(VACIO); setEditId(null); cargar()
+      setExito(editId ? 'Estudiante actualizado correctamente' : 'Estudiante registrado correctamente')
+      setTimeout(() => setExito(''), 3000)
     } catch (err) {
       const d = err.response?.data
       setError(typeof d === 'object' ? Object.values(d).join(' · ') : 'Error al guardar')
@@ -58,6 +61,7 @@ export default function Estudiantes() {
         <section className="card form-card">
           <h2>{editId ? 'Editar estudiante' : 'Registrar estudiante'}</h2>
           {error && <div className="alerta">{error}</div>}
+                    {exito && <div className="exito-msg">{exito}</div>}
           <form onSubmit={enviar} className="grid-form">
             <div><label>Codigo</label>
               <input name="codigo" value={form.codigo} onChange={cambiar} required /></div>

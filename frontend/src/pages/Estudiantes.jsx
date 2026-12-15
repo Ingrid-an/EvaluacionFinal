@@ -13,7 +13,6 @@ export default function Estudiantes() {
   const [busqueda, setBusqueda] = useState('')
   const navigate = useNavigate()
   const username = localStorage.getItem('username')
-  
 
   const cargar = async () => {
     try { const { data } = await getStudents(); setLista(data) }
@@ -23,10 +22,17 @@ export default function Estudiantes() {
 
   const cambiar = (e) => setForm({ ...form, [e.target.name]: e.target.value })
 
+  // Filtro en vivo del buscador (nombres, apellidos, codigo, dni y carrera)
+  const termino = busqueda.trim().toLowerCase()
+  const listaFiltrada = termino === '' ? lista : lista.filter(e =>
+    [e.nombres, e.apellidos, e.codigo, e.dni, e.carrera]
+      .some(campo => (campo || '').toLowerCase().includes(termino))
+  )
+
   const enviar = async (e) => {
     e.preventDefault(); setError('')
     try {
-            if (editId) await updateStudent(editId, form)
+      if (editId) await updateStudent(editId, form)
       else await createStudent(form)
       setForm(VACIO); setEditId(null); cargar()
       setExito(editId ? 'Estudiante actualizado correctamente' : 'Estudiante registrado correctamente')
@@ -63,7 +69,7 @@ export default function Estudiantes() {
         <section className="card form-card">
           <h2>{editId ? 'Editar estudiante' : 'Registrar estudiante'}</h2>
           {error && <div className="alerta">{error}</div>}
-                    {exito && <div className="exito-msg">{exito}</div>}
+          {exito && <div className="exito-msg">{exito}</div>}
           <form onSubmit={enviar} className="grid-form">
             <div><label>Codigo</label>
               <input name="codigo" value={form.codigo} onChange={cambiar} required /></div>
@@ -102,10 +108,10 @@ export default function Estudiantes() {
                 </tr>
               </thead>
               <tbody>
-                 {listaFiltrada.length === 0 && (
+                {listaFiltrada.length === 0 && (
                   <tr><td colSpan="7" className="vacio">Sin estudiantes registrados</td></tr>
                 )}
-                  {listaFiltrada.map(e => (
+                {listaFiltrada.map(e => (
                   <tr key={e.id}>
                     <td>{e.codigo}</td><td>{e.dni}</td><td>{e.nombres}</td>
                     <td>{e.apellidos}</td><td>{e.correo}</td><td>{e.carrera}</td>

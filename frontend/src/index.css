@@ -1,0 +1,110 @@
+/* ============================================================
+   ESTILOS - Gestion de Estudiantes UNCP
+   ------------------------------------------------------------
+   >>> AQUI PERSONALIZAS TU DISENO <<<
+   Cambia los colores de abajo por los de tu preferencia.
+   (Por defecto: tema limpio en azul; puedes poner tu paleta,
+    por ejemplo negro + rosa pastel como tu portafolio.)
+   ============================================================ */
+:root {
+  --color-primario: #e89bb0;      /* rosa pastel (botones, acentos) */
+  --color-primario-hover: #d97f98;
+  --color-fondo: #141418;         /* negro (fondo de la pagina) */
+  --color-tarjeta: #1e1e26;       /* gris muy oscuro (tarjetas) */
+  --color-texto: #f5f5f7;         /* texto claro */
+  --color-texto-suave: #a0a0ab;
+  --color-borde: #2c2c36;
+  --color-exito: #7bd88f;
+  --color-peligro: #f08a8a;
+  --radio: 14px;
+  --sombra: 0 14px 40px -18px rgba(0,0,0,.6);
+}
+/* ====== FIN de la zona para personalizar el diseno ====== */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--color-fondo);
+  color: var(--color-texto);
+}
+
+/* ===== Login ===== */
+.auth-wrap {
+  min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 1rem;
+}
+.auth-card {
+  background: var(--color-tarjeta); padding: 2.5rem; border-radius: var(--radio);
+  box-shadow: var(--sombra); width: 100%; max-width: 380px;
+  display: flex; flex-direction: column;
+}
+.auth-logo { font-size: 1.6rem; font-weight: 800; text-align: center; }
+.auth-logo span { color: var(--color-primario); margin: 0 .3rem; }
+.auth-sub { text-align: center; color: var(--color-texto-suave); margin: .3rem 0 1.5rem; }
+.auth-card label { font-size: .82rem; font-weight: 600; margin: .6rem 0 .2rem; }
+.auth-card input, .grid-form input {
+  padding: .7rem .9rem; border: 1px solid var(--color-borde); border-radius: 8px;
+  font-size: .95rem; outline: none; width: 100%;
+  background: #14141a; color: var(--color-texto);
+}
+.auth-card input:focus, .grid-form input:focus { border-color: var(--color-primario); }
+.auth-toggle { text-align: center; font-size: .85rem; margin-top: 1rem; color: var(--color-texto-suave); }
+.auth-toggle span { color: var(--color-primario); font-weight: 600; cursor: pointer; }
+.auth-hint { text-align: center; font-size: .78rem; color: var(--color-texto-suave); margin-top: .8rem; }
+
+/* ===== Botones ===== */
+.btn-primary {
+  background: var(--color-primario); color: #2a1016; border: none; padding: .75rem 1.2rem;
+  border-radius: 8px; font-weight: 600; cursor: pointer; font-size: .95rem; margin-top: 1rem;
+}
+.btn-primary:hover { background: var(--color-primario-hover); }
+.btn-primary:disabled { opacity: .6; cursor: not-allowed; }
+.btn-ghost {
+  background: transparent; border: 1px solid var(--color-borde); color: var(--color-texto);
+  padding: .5rem 1rem; border-radius: 8px; cursor: pointer; font-size: .85rem;
+}
+.btn-mini { border: none; padding: .35rem .7rem; border-radius: 6px; cursor: pointer;
+  font-size: .78rem; font-weight: 600; color: #fff; margin: 0 .15rem; }
+.btn-mini.editar { background: var(--color-primario); }
+.btn-mini.borrar { background: var(--color-peligro); }
+
+/* ===== Layout general ===== */
+.topbar {
+  background: var(--color-tarjeta); border-bottom: 1px solid var(--color-borde);
+  padding: 1rem 2rem; display: flex; align-items: center; justify-content: space-between;
+}
+.logo { font-size: 1.3rem; font-weight: 800; }
+.logo span { color: var(--color-primario); margin: 0 .25rem; }
+.user-box { display: flex; align-items: center; gap: 1rem; font-size: .9rem; }
+.container { max-width: 1100px; margin: 1.5rem auto; padding: 0 1.5rem;
+  display: flex; flex-direction: column; gap: 1.5rem; }
+.card {
+  background: var(--color-tarjeta); border-radius: var(--radio);
+  box-shadow: var(--sombra); padding: 1.6rem;
+}
+.card h2 { font-size: 1.1rem; margin-bottom: 1rem; }
+
+/* ===== Formulario en grilla ===== */
+.grid-form { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.grid-form label { font-size: .82rem; font-weight: 600; display: block; margin-bottom: .2rem; }
+.form-actions { grid-column: 1 / -1; display: flex; gap: .6rem; }
+
+/* ===== Tabla ===== */
+.tabla-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+th, td { padding: .7rem .8rem; text-align: left; border-bottom: 1px solid var(--color-borde); }
+th { background: #16161c; font-weight: 700; font-size: .78rem;
+  text-transform: uppercase; letter-spacing: .03em; color: var(--color-texto-suave); }
+tbody tr:hover { background: #26262f; }
+.acciones { white-space: nowrap; }
+.vacio { text-align: center; color: var(--color-texto-suave); padding: 2rem; }
+
+/* ===== Alertas ===== */
+.alerta { background: #3a1f24; color: var(--color-peligro); border: 1px solid #5c2a32;
+  padding: .6rem .9rem; border-radius: 8px; font-size: .85rem; margin-bottom: .8rem; }
+
+/* ===== Responsive ===== */
+@media (max-width: 640px) {
+  .grid-form { grid-template-columns: 1fr; }
+  .topbar { padding: 1rem; }
+  .container { padding: 0 1rem; }
+}

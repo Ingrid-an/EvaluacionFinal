@@ -1,0 +1,64 @@
+### ====== PRUEBAS DE LA API - Evaluacion Final ======
+### Usa la extension "REST Client" de VS Code, o guia tus pruebas de Postman con esto.
+
+@host = http://localhost:8080
+
+### 1. REGISTRAR usuario (Pregunta 1)
+POST {{host}}/api/auth/register
+Content-Type: application/json
+
+{
+  "username": "ingrid",
+  "password": "cine2026"
+}
+
+### 2. LOGIN (Pregunta 1) - copia el "token" de la respuesta
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "admin123"
+}
+
+### >>> Pega el token aqui para las siguientes pruebas <<<
+@token = PEGA_TU_TOKEN_AQUI
+
+### 3. LISTAR estudiantes (Pregunta 3) - protegido con JWT
+GET {{host}}/api/students
+Authorization: Bearer {{token}}
+
+### 4. CREAR estudiante (Pregunta 3)
+POST {{host}}/api/students
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "codigo": "2021100123",
+  "dni": "70123456",
+  "nombres": "Ingrid Ivette",
+  "apellidos": "Andrade Egoavil",
+  "correo": "ingrid@uncp.edu.pe",
+  "carrera": "Ingenieria de Sistemas"
+}
+
+### 5. ACTUALIZAR estudiante (Pregunta 3) - cambia el id
+PUT {{host}}/api/students/1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "codigo": "2021100123",
+  "dni": "70123456",
+  "nombres": "Ingrid Ivette",
+  "apellidos": "Andrade E.",
+  "correo": "ingrid.andrade@uncp.edu.pe",
+  "carrera": "Ingenieria de Sistemas"
+}
+
+### 6. ELIMINAR estudiante (Pregunta 3) - cambia el id
+DELETE {{host}}/api/students/1
+Authorization: Bearer {{token}}
+
+### 7. Prueba SIN token (debe dar 401 o 403)
+GET {{host}}/api/students

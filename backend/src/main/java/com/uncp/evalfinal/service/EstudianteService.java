@@ -19,7 +19,15 @@ public class EstudianteService {
                 .orElseThrow(() -> new RuntimeException("Estudiante no encontrado con id " + id));
     }
 
-    public Estudiante crear(Estudiante e) { return repo.save(e); }
+        public Estudiante crear(Estudiante e) {
+        // Regla de negocio: no permitir DNI duplicado
+        boolean existe = repo.findAll().stream()
+                .anyMatch(x -> x.getDni().equals(e.getDni()));
+        if (existe) {
+            throw new RuntimeException("Ya existe un estudiante con el DNI " + e.getDni());
+        }
+        return repo.save(e);
+    }
 
     public Estudiante actualizar(Long id, Estudiante datos) {
         Estudiante e = obtener(id);

@@ -1,6 +1,7 @@
 package com.uncp.evalfinal.service;
 
 import com.uncp.evalfinal.entity.Estudiante;
+import com.uncp.evalfinal.exception.DniDuplicadoException;
 import com.uncp.evalfinal.repository.EstudianteRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -19,18 +20,21 @@ public class EstudianteService {
                 .orElseThrow(() -> new RuntimeException("Estudiante no encontrado con id " + id));
     }
 
-        public Estudiante crear(Estudiante e) {
+    public Estudiante crear(Estudiante e) {
         // Regla de negocio: no permitir DNI duplicado
-        boolean existe = repo.findAll().stream()
-                .anyMatch(x -> x.getDni().equals(e.getDni()));
-        if (existe) {
-            throw new RuntimeException("Ya existe un estudiante con el DNI " + e.getDni());
+        if (repo.existsByDni(e.getDni())) {
+            throw new DniDuplicadoException(e.getDni());
         }
         return repo.save(e);
     }
 
     public Estudiante actualizar(Long id, Estudiante datos) {
         Estudiante e = obtener(id);
+        // Misma regla al editar: el DNI no puede pertenecer a otro estudiante.
+        // Se excluye el propio id para poder guardar sin cambiar el DNI.
+        if (repo.existsByDniAndIdNot(datos.getDni(), id)) {
+            throw new DniDuplicadoException(datos.getDni());
+        }
         e.setCodigo(datos.getCodigo());
         e.setDni(datos.getDni());
         e.setNombres(datos.getNombres());

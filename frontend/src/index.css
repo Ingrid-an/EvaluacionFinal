@@ -108,3 +108,9 @@ tbody tr:hover { background: #26262f; }
   .topbar { padding: 1rem; }
   .container { padding: 0 1rem; }
 }
+
+/* Mensaje de exito */
+.exito-msg {
+  background: #1f3a28; color: var(--color-exito); border: 1px solid #2c5c3a;
+  padding: .6rem .9rem; border-radius: 8px; font-size: .85rem; margin-bottom: .8rem;
+}

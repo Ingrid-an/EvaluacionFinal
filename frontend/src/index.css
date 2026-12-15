@@ -114,3 +114,14 @@ tbody tr:hover { background: #26262f; }
   background: #1f3a28; color: var(--color-exito); border: 1px solid #2c5c3a;
   padding: .6rem .9rem; border-radius: 8px; font-size: .85rem; margin-bottom: .8rem;
 }
+
+/* Tema negro + rosa pastel - revisado por el equipo */
+
+/* Buscador de estudiantes */
+.buscador {
+  width: 100%; max-width: 360px; margin-bottom: 1rem;
+  padding: .6rem .9rem; border: 1px solid var(--color-borde);
+  border-radius: 8px; background: #14141a; color: var(--color-texto);
+  font-size: .9rem; outline: none;
+}
+.buscador:focus { border-color: var(--color-primario); }

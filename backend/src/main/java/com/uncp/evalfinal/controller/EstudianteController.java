@@ -12,6 +12,8 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/students")
+
+// Controlador REST que expone el CRUD de estudiantes (GET, POST, PUT, DELETE)
 public class EstudianteController {
 
     @Autowired private EstudianteService service;

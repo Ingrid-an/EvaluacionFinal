@@ -10,6 +10,8 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Service
+
+// Servicio de autenticacion: registro y login con generacion de JWT
 public class AuthService {
 
     @Autowired private UsuarioRepository usuarioRepository;

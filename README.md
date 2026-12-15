@@ -3,6 +3,7 @@
 **Curso:** Desarrollo de Aplicaciones Web (IS093A) - UNCP
 **Stack:** Java (Spring Boot) + MySQL + React (Vite) + JWT
 **Autor(es):** Ingrid Ivette Andrade Egoavil / (pareja)
+**Autor(es):** Mauricio Paolo Vega Sanabria / (pareja)
 
 Aplicacion web con autenticacion JWT y un CRUD completo de estudiantes.
 Cubre las 5 preguntas del examen (20 puntos).

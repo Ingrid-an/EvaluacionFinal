@@ -10,8 +10,10 @@ export default function Estudiantes() {
   const [editId, setEditId] = useState(null)
   const [error, setError] = useState('')
   const [exito, setExito] = useState('')
+  const [busqueda, setBusqueda] = useState('')
   const navigate = useNavigate()
   const username = localStorage.getItem('username')
+  
 
   const cargar = async () => {
     try { const { data } = await getStudents(); setLista(data) }
@@ -84,7 +86,13 @@ export default function Estudiantes() {
         </section>
 
         <section className="card">
-          <h2>Lista de estudiantes ({lista.length})</h2>
+          <h2>Lista de estudiantes ({listaFiltrada.length})</h2>
+          <input
+            className="buscador"
+            placeholder="Buscar por nombre, codigo, DNI o carrera..."
+            value={busqueda}
+            onChange={e => setBusqueda(e.target.value)}
+          />
           <div className="tabla-scroll">
             <table>
               <thead>
@@ -94,10 +102,10 @@ export default function Estudiantes() {
                 </tr>
               </thead>
               <tbody>
-                {lista.length === 0 && (
+                 {listaFiltrada.length === 0 && (
                   <tr><td colSpan="7" className="vacio">Sin estudiantes registrados</td></tr>
                 )}
-                {lista.map(e => (
+                  {listaFiltrada.map(e => (
                   <tr key={e.id}>
                     <td>{e.codigo}</td><td>{e.dni}</td><td>{e.nombres}</td>
                     <td>{e.apellidos}</td><td>{e.correo}</td><td>{e.carrera}</td>
